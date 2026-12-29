@@ -1,0 +1,68 @@
+:root{--bg:#2b35e8;--a:#ff3d9a;--b:#c9ff2f;--c:#ff7a1a;--ink:#120d45;--text:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15104f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15104f;color-scheme:dark}
+:root:has(#mango:checked){--bg:#d93a00;--a:#6a1bd1;--b:#ffe600;--c:#00d5c0}
+:root:has(#jungle:checked){--bg:#00705a;--a:#ff5436;--b:#ffd1f3;--c:#ffd000}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:1.1rem/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden;transition:background .6s}
+h1,h2,h3{font-family:"Bagel Fat One",Impact,sans-serif;font-weight:400;line-height:1}
+section,header,nav,footer{max-width:68rem;margin:auto;padding:1.5rem}
+a{color:inherit}
+:focus-visible{outline:4px dashed var(--b);outline-offset:4px}
+
+/* navigation and palette dots */
+nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-weight:700}
+nav div{display:flex;gap:1.2rem;align-items:center}
+input[type=radio]{appearance:none;width:1.8rem;height:1.8rem;border-radius:50%;border:3px solid #fff;cursor:pointer;transition:transform .3s}
+input:checked{transform:scale(1.3) rotate(90deg);border-style:dashed!important}
+#berry{background:#ff3d9a}#mango{background:#ff7a00}#jungle{background:#00a37a}
+
+/* hero */
+header{min-height:80vh;display:grid;align-content:center;position:relative;isolation:isolate}
+h1{font-size:clamp(4rem,17vw,12rem)}
+h1 span{display:inline-block;text-shadow:.05em .05em 0 var(--ink);animation:bob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.2s)}
+h1 span:hover{color:var(--b);animation:spin .6s}
+.blob{position:absolute;z-index:-1;right:0;top:8%;width:min(55vw,28rem);aspect-ratio:1;background:var(--a);animation:morph 9s ease-in-out infinite alternate}
+.blob.two{right:auto;left:30%;top:auto;bottom:4%;width:9rem;background:var(--c);animation-duration:4s}
+header p{max-width:30rem;font-size:1.3rem;margin-top:1.5rem;background:var(--ink);padding:1rem 1.4rem;transform:rotate(-2deg)}
+
+/* ticker */
+.ticker{background:var(--b);color:var(--ink);transform:rotate(-3deg) scale(1.05);overflow:hidden;white-space:nowrap;font:2rem "Bagel Fat One",sans-serif;padding:.6rem 0;margin:2rem 0 4rem}
+.ticker div{display:inline-block;animation:slide 18s linear infinite}
+
+/* project cards */
+h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:2rem}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.5rem}
+.card{perspective:900px;height:22rem;cursor:pointer}
+.card:nth-child(1){rotate:-3deg}.card:nth-child(2){rotate:2deg;translate:0 1.5rem}.card:nth-child(3){rotate:-1deg}
+.in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.card:hover .in,.card:focus .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);background:var(--c);overflow:hidden}
+.back{transform:rotateY(180deg);background:#fff;justify-content:center;gap:1rem}
+h3{font-size:2.2rem}
+.art{position:absolute;inset:1.5rem 1.5rem 6rem;animation:turn 14s linear infinite}
+.sun .art{background:repeating-conic-gradient(var(--a) 0 15deg,var(--b) 0 30deg);border-radius:50%;width:13rem;height:13rem;margin:auto}
+.face.dots{background:var(--b)}
+.dots .art{background:radial-gradient(circle,var(--ink) 35%,transparent 37%) 0 0/2.5rem 2.5rem,var(--a);border-radius:40% 60% 55% 45%;animation:morph 6s infinite alternate}
+.face.stripe{background:var(--a)}
+.stripe .art{background:repeating-radial-gradient(circle,var(--b) 0 1rem,var(--ink) 0 2rem);width:13rem;height:13rem;border-radius:50%;margin:auto;animation:pulse 2s ease-in-out infinite alternate}
+
+/* about and contact */
+.about{margin-top:6rem;background:var(--a);color:var(--ink);border-radius:50% 4rem/4rem 50%;padding:4rem clamp(1.5rem,6vw,5rem)}
+.tags{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;padding:0;list-style:none}
+.tags li{background:#fff;border:3px solid var(--ink);border-radius:3rem;padding:.3rem 1.2rem;font-weight:700}
+.tags li:hover{animation:jelly .6s}
+footer{text-align:center;padding-block:6rem}
+.hello{display:inline-block;font:clamp(2rem,7vw,4rem) "Bagel Fat One",sans-serif;background:var(--b);color:var(--ink);padding:1rem 2.5rem;border-radius:5rem;text-decoration:none;box-shadow:0 10px 0 var(--ink);transition:.2s}
+.hello:hover{rotate:-4deg;scale:1.06}.hello:active{translate:0 10px;box-shadow:none}
+
+/* animations */
+@keyframes bob{50%{transform:translateY(-.1em) rotate(5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes morph{0%{border-radius:62% 38% 30% 70%/60% 30% 70% 40%}100%{border-radius:30% 70% 70% 30%/40% 65% 35% 60%;rotate:40deg}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes turn{to{rotate:360deg}}
+@keyframes pulse{to{scale:.8}}
+@keyframes jelly{30%{scale:1.25 .75}50%{scale:.8 1.2}70%{scale:1.1 .9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
